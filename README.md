@@ -1,22 +1,26 @@
-# Math Alarm (Flutter)
+# ⏰ Math Alarm
 
-## Setup
-1. `flutter create .` inside this folder (generates android/ios), keep the existing lib/, assets/, pubspec.yaml.
-2. `flutter pub get`
-3. Follow the Android/iOS setup in the `alarm` package README (https://pub.dev/packages/alarm).
-   On Android add to AndroidManifest.xml (inside <manifest>):
-   ```xml
-   <uses-permission android:name="android.permission.USE_FULL_SCREEN_INTENT"/>
-   <uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM"/>
-   <uses-permission android:name="android.permission.POST_NOTIFICATIONS"/>
-   <uses-permission android:name="android.permission.VIBRATE"/>
-   <uses-permission android:name="android.permission.WAKE_LOCK"/>
-   <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED"/>
-   ```
-4. `flutter run` on a real device (alarms are unreliable on emulators).
+An alarm clock app built with Flutter that makes sure you actually wake up.
+The alarm will not stop until you solve a math challenge.
 
-## Rules
-- Easy: 1 operator. Medium: 2 operators. Hard: 3 operators including an exponent.
-- 3 attempts per challenge, plus a countdown (Easy 30s / Medium 45s / Hard 60s).
-- Out of attempts or out of time: annoying siren for 30s, then a NEW challenge.
-- The alarm only stops when a challenge is answered correctly.
+## ✨ Features
+
+- **Three difficulty levels**
+  - 🟢 **Easy:** one operator (e.g. `47 + 36`)
+  - 🟠 **Medium:** two operators (e.g. `12 × 5 − 18`)
+  - 🔴 **Hard:** three operators including exponents (e.g. `4² + 7 × 3 − 9`)
+- ❤️ **3 attempts** per challenge
+- ⏱️ **Answer timer** (Easy 30s / Medium 45s / Hard 60s)
+- 🚨 **Penalty siren:** if you use all 3 attempts or run out of time,
+  an annoying sound plays for 30 seconds, then you get a brand new challenge
+- 🔁 Multiple alarms, each with its own level and optional daily repeat
+- 🧪 Preview mode to try a challenge without setting an alarm
+- 🔒 Back button is blocked while an alarm is ringing
+
+## 🛠️ Built with
+
+- [Flutter](https://flutter.dev)
+- [alarm](https://pub.dev/packages/alarm) for scheduling and ringing
+- [audioplayers](https://pub.dev/packages/audioplayers) for the penalty siren
+- [shared_preferences](https://pub.dev/packages/shared_preferences) for storing alarms
+- [permission_handler](https://pub.dev/packages/permission_handler)
